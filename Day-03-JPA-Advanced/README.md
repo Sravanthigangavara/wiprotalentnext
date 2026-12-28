@@ -1,10 +1,7 @@
-# Day 02 - Spring Data JPA and Database Connectivity
-
-## Project
-Student Management System
+# Day 03 - Advanced Spring Data JPA
 
 ## Technologies Used
-- Java 17
+- Java
 - Spring Boot
 - Spring Data JPA
 - Hibernate
@@ -14,17 +11,15 @@ Student Management System
 
 ## Features
 - Student CRUD operations
-- MySQL database connectivity
-- Automatic primary key generation
-- Search by department
-- Search by student name
-- Filter by marks
-
-## Architecture
-Controller → Service → Repository → MySQL
+- Pagination and sorting
+- Department-wise filtering
+- One-to-One: Student and Address
+- One-to-Many: Department and Students
+- Many-to-Many: Students and Courses
+- Custom JPQL queries
 
 ## Database
-studentdb
+studentdb_day3
 
 ## Configuration
 Set the DB_PASSWORD environment variable before running.

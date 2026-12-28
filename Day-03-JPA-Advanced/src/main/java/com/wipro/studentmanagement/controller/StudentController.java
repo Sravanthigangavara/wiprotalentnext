@@ -1,6 +1,7 @@
 package com.wipro.studentmanagement.controller;
 
 import java.util.List;
+import com.wipro.studentmanagement.model.Address;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -122,4 +123,37 @@ public class StudentController {
         return service.getStudentsByDepartment(
                 department, page, size);
     }
+    @PutMapping("/{id}/address")
+    public ResponseEntity<Student> addAddress(
+            @PathVariable int id,
+            @RequestBody Address address) {
+
+        return service.addAddress(id, address)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+ // JPQL query 1
+    @GetMapping("/jpql/high-scorers")
+    public List<Student> findHighScorers(
+            @RequestParam String department,
+            @RequestParam double marks) {
+
+        return service.findHighScorers(department, marks);
+    }
+
+    // JPQL query 2
+    @GetMapping("/jpql/search")
+    public List<Student> searchStudentsByName(
+            @RequestParam String name) {
+
+        return service.searchStudentsByName(name);
+    }
+
+    // JPQL query 3
+    @GetMapping("/jpql/course/{courseId}")
+    public List<Student> findStudentsByCourse(
+            @PathVariable int courseId) {
+
+        return service.findStudentsByCourse(courseId);
+    } 
 }

@@ -1,6 +1,7 @@
 package com.wipro.studentmanagement.service;
 
 import java.util.List;
+import com.wipro.studentmanagement.model.Address;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -97,5 +98,36 @@ public class StudentService {
 
         return repository.findByDepartment(
                 department, pageable);
+    }
+    public Optional<Student> addAddress(int id, Address address) {
+
+        Optional<Student> existing = repository.findById(id);
+
+        if (existing.isPresent()) {
+
+            Student student = existing.get();
+
+            address.setAddressId(null);
+            student.setAddress(address);
+
+            return Optional.of(repository.save(student));
+        }
+
+        return Optional.empty();
+    }
+    public List<Student> findHighScorers(
+            String department, double marks) {
+
+        return repository.findHighScorers(department, marks);
+    }
+
+    public List<Student> searchStudentsByName(String name) {
+
+        return repository.searchStudentsByName(name);
+    }
+
+    public List<Student> findStudentsByCourse(int courseId) {
+
+        return repository.findStudentsByCourse(courseId);
     }
 }

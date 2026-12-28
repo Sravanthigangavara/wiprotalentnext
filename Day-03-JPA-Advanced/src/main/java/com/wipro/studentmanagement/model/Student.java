@@ -1,11 +1,19 @@
 package com.wipro.studentmanagement.model;
 
 import jakarta.persistence.Entity;
+import java.util.Set;
+import java.util.HashSet;
+
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
-
+import jakarta.persistence.ManyToOne;
 @Entity
 @Table(name = "students")
 public class Student {
@@ -70,5 +78,39 @@ public class Student {
 
     public void setMarks(double marks) {
         this.marks = marks;
+    }
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "address_id", unique = true)
+    private Address address;
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department departmentInfo;
+    public Department getDepartmentInfo() {
+        return departmentInfo;
+    }
+
+    public void setDepartmentInfo(Department departmentInfo) {
+        this.departmentInfo = departmentInfo;
+    }
+    @ManyToMany
+    @JoinTable(
+        name = "student_courses",
+        joinColumns = @JoinColumn(name = "student_id"),
+        inverseJoinColumns = @JoinColumn(name = "course_id")
+    )
+    private Set<Course> courses = new HashSet<>();
+    public Set<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(Set<Course> courses) {
+        this.courses = courses;
     }
 }
